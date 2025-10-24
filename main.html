@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaseenRukh | Luxury Skincare</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FDECEF;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(106, 13, 28, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      color: #fff !important;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: #FDECEF !important;
+      font-weight: 500;
+      margin-right: 10px;
+      transition: color 0.3s;
+    }
+    .nav-link:hover {
+      color: #E7BFB3 !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.pexels.com/photos/3762873/pexels-photo-3762873.jpeg') no-repeat center center/cover;
+      background-attachment: fixed;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(106, 13, 28, 0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #fff;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      color: #FDECEF;
+    }
+    .btn-main {
+      background-color: #E7BFB3;
+      border: none;
+      color: #6A0D1C;
+      padding: 12px 30px;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .btn-main:hover {
+      background-color: #fff;
+      color: #6A0D1C;
+      transform: scale(1.05);
+    }
+
+    /* Section Titles */
+    .section-title {
+      color: #6A0D1C;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    /* Product Cards */
+    .product-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      background-color: #fff;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+    .product-card img {
+      height: 260px;
+      object-fit: cover;
+    }
+
+    /* About Section */
+    .about {
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 60px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 30px;
+    }
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    /* Contact */
+    .contact-form {
+      background-color: #fff;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .contact-form .form-control {
+      border-radius: 20px;
+      border: 1px solid #E7BFB3;
+    }
+    .contact-form button {
+      width: 100%;
+      background-color: #6A0D1C;
+      color: #fff;
+      border-radius: 25px;
+      padding: 12px;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background-color: #E7BFB3;
+      color: #6A0D1C;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #6A0D1C;
+      color: #FDECEF;
+      padding: 30px 0;
+      text-align: center;
+    }
+    footer a {
+      color: #E7BFB3;
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Message */
+    #formMessage {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">HaseenRukh</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 id="heroText">Because You Deserve Radiance</h1>
+      <p>Luxury skincare handcrafted for your natural glow.</p>
+      <a href="#products" class="btn btn-main">Explore Collection</a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-5">
+    <div class="container text-center mb-4">
+      <h2 class="section-title">Our Signature Products</h2>
+      <p>Pure. Elegant. Timeless results.</p>
+    </div>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card product-card">
+            <img src="https://images.pexels.com/photos/6621464/pexels-photo-6621464.jpeg" alt="Radiance Cream">
+            <div class="card-body text-center">
+              <h5>Radiance Cream</h5>
+              <p>Hydrate deeply for lasting glow.</p>
+              <button class="btn btn-main">Shop Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card product-card">
+            <img src="https://images.pexels.com/photos/3735611/pexels-photo-3735611.jpeg" alt="Glow Serum">
+            <div class="card-body text-center">
+              <h5>Glow Serum</h5>
+              <p>Boost your natural luminosity daily.</p>
+              <button class="btn btn-main">Shop Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card product-card">
+            <img src="https://images.pexels.com/photos/6621449/pexels-photo-6621449.jpeg" alt="Luxury Mask">
+            <div class="card-body text-center">
+              <h5>Luxury Mask</h5>
+              <p>Detox and rejuvenate instantly.</p>
+              <button class="btn btn-main">Shop Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5">
+    <div class="container about">
+      <h2 class="section-title mb-3">About HaseenRukh</h2>
+      <p>HaseenRukh redefines skincare luxury. Born from a blend of nature and science, our mission is to celebrate every woman’s natural beauty. Each product embodies elegance, quality, and care — offering timeless beauty through purity and innovation.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-5">
+    <div class="container text-center mb-4">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p>Trusted by thousands of glowing faces.</p>
+    </div>
+    <div id="carouselTestimonials" class="carousel slide container" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="testimonial">
+            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Client 1">
+            <p>"HaseenRukh transformed my skincare routine — my skin feels so soft and radiant!"</p>
+            <strong>— Ayesha K.</strong>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial">
+            <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg" alt="Client 2">
+            <p>"The glow serum is pure magic. It gives me confidence every single day!"</p>
+            <strong>— Zara M.</strong>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial">
+            <img src="https://images.pexels.com/photos/2064452/pexels-photo-2064452.jpeg" alt="Client 3">
+            <p>"Beautiful packaging, luxurious feel, and real results. Highly recommended!"</p>
+            <strong>— Fatima S.</strong>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container contact-form">
+      <h2 class="section-title text-center mb-4">Get In Touch</h2>
+      <form id="contactForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input type="text" class="form-control" id="name" placeholder="Your Name">
+          </div>
+          <div class="col-md-6">
+            <input type="email" class="form-control" id="email" placeholder="Your Email">
+          </div>
+          <div class="col-12">
+            <textarea class="form-control" id="message" rows="4" placeholder="Your Message"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit">Send Message</button>
+            <div id="formMessage"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Follow us on</p>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-twitter-x"></i></a>
+      <p class="mt-3 mb-0">© 2025 HaseenRukh. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script>
+    //Dynamic Hero Text
+    const heroTexts = [
+      "Because You Deserve Radiance!",
+      "Love Your Skin, Love Yourself!",
+      "Glow Like Never Before!"
+    ];
+    let i = 0;
+    setInterval(() => {
+      document.getElementById("heroText").innerText = heroTexts[i];
+      i = (i + 1) % heroTexts.length;
+    }, 3000);
+
+    // Contact Form Validation
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const msgDiv = document.getElementById("formMessage");
+
+      if (name === "" || email === "" || message === "") {
+        msgDiv.style.color = "red";
+        msgDiv.innerText = "⚠️ Please fill out all fields!";
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        msgDiv.style.color = "orange";
+        msgDiv.innerText = "📧 Enter a valid email address!";
+        return;
+      }
+
+      msgDiv.style.color = "green";
+      msgDiv.innerText = `💌 Thank you, ${name}! We’ll reach out to you soon.`;
+      document.getElementById("contactForm").reset();
+    });
+
+    // Smooth Scroll Enhancement (optional)
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
